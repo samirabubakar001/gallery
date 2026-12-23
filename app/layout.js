@@ -1,9 +1,10 @@
 import './globals.css';
-import { Fraunces, Hanken_Grotesk } from 'next/font/google';
+import './hero.css';
+import { Cormorant_Garamond, Inter } from 'next/font/google';
 import Nav from '../components/Nav';
 import { getSettings } from '../lib/data';
-const serif = Fraunces({ subsets: ['latin'], variable: '--serif' });
-const sans = Hanken_Grotesk({ subsets: ['latin'], variable: '--sans' });
+const serif = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--serif' });
+const sans = Inter({ subsets: ['latin'], variable: '--sans' });
 export const revalidate = 10;
 export async function generateMetadata() {
   const s = await getSettings();
