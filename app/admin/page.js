@@ -235,7 +235,7 @@ function Cats({ kind }) {
   );
 }
 
-const FIELDS = [['site_name', 'Your name'], ['tagline', 'Welcome message'], ['about', 'About you', true], ['email', 'Email'], ['phone', 'Phone'], ['instagram', 'Instagram link'], ['x', 'X link'], ['facebook', 'Facebook link'], ['youtube', 'YouTube link']];
+const FIELDS = [['eyebrow', 'Small line above the headline'], ['headline', 'Main headline'], ['tagline', 'Subtitle under the headline'], ['site_name', 'Your name (top left)'], ['about', 'About you', true], ['email', 'Email'], ['phone', 'Phone'], ['instagram', 'Instagram link'], ['x', 'X link'], ['facebook', 'Facebook link'], ['youtube', 'YouTube link']];
 function Site() {
   const [v, setV] = useState({}); const [msg, setMsg] = useState('');
   useEffect(() => { supabase.from('settings').select('*').then(({ data }) => setV(Object.fromEntries((data || []).map((r) => [r.key, r.value])))); }, []);
@@ -260,6 +260,7 @@ function Site() {
   return (
     <section className="panel">
       <h2 className="h2">Site info</h2>
+      <p className="hint">Leave a box empty to use the default text.</p>
       <form className="form" onSubmit={save}>
         {v.avatar_path && <img className="avatar" src={mediaUrl(v.avatar_path)} alt="" />}
         <label className="hint">Profile picture <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files[0]; e.target.value = ''; if (f) avatar(f); }} /></label>
