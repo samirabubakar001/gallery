@@ -14,8 +14,9 @@ export default async function Home() {
   return (
     <main>
       <section className="hero">
-        <h1>{name}</h1>
-        <p className="sub">{s.tagline || 'Welcome to my gallery.'}</p>
+        <p className="eyebrow">{s.eyebrow || 'A personal collection of moments'}</p>
+        <h1>{s.headline || 'Moments worth keeping'}</h1>
+        <p className="sub">{s.tagline || 'Photographs and films, thoughtfully gathered in one place.'}</p>
         <div className="cta">
           <Link className="btn" href="/photos">Browse photos</Link>
           <Link className="btn ghost" href="/videos">Watch videos</Link>
