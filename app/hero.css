@@ -1,0 +1,7 @@
+:root{--ac:#c9a96a}
+.logo{font-size:1.7rem;font-weight:500}
+.hero{min-height:calc(100svh - 70px);justify-content:center;align-items:flex-start;padding:0 6vw 4vh;background:radial-gradient(ellipse at 95% 100%,rgba(201,169,106,.18),transparent 55%)}
+.eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 28px;font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ac)}
+.eyebrow::before{content:"";flex:none;width:48px;height:1px;background:var(--ac)}
+.hero h1{font-size:clamp(3.4rem,15vw,8.5rem);line-height:1.02;letter-spacing:-.01em;font-weight:400;max-width:11ch}
+.sub{max-width:32ch;font-size:1.15rem;margin:26px 0 0}
