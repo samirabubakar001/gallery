@@ -1,0 +1,11 @@
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.catcard{position:relative;aspect-ratio:4/3;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left}
+.catcard img,.catcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:transform .6s,filter .3s}
+.catcard:hover img,.catcard:hover video{transform:scale(1.05);filter:brightness(.75)}
+.catname{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--serif),serif;font-size:1.7rem;color:#fff}
+.catname small{font:500 .8rem var(--sans),sans-serif;opacity:.8}
+.backbar{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.backbar .h2{margin:0}
+.back{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:6px 16px;font:inherit;font-size:.88rem;cursor:pointer}
+.back:hover{color:var(--ac);border-color:var(--ac)}
+.tile video{width:100%;height:auto}
