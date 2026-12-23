@@ -1,10 +1,22 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import '../app/cats.css';
+
+function Thumb({ it }) {
+  const src = it.thumb || (it.kind === 'photo' ? it.src : null);
+  return src ? <img src={src} alt={it.title || ''} loading="lazy" /> : <video src={it.src} preload="metadata" muted playsInline />;
+}
 
 export default function Gallery({ items, cats = [], filters = false }) {
-  const [cat, setCat] = useState('all');
+  const [cat, setCat] = useState(null);
   const [open, setOpen] = useState(null);
-  const shown = cat === 'all' ? items : items.filter((i) => i.category_id === cat);
+  const groups = filters
+    ? [...cats, { id: 'none', name: 'Other' }]
+        .map((c) => ({ ...c, list: items.filter((i) => (c.id === 'none' ? !i.category_id : i.category_id === c.id)) }))
+        .filter((g) => g.list.length)
+    : [];
+  const current = filters ? groups.find((g) => g.id === cat) : null;
+  const shown = filters ? (current ? current.list : []) : items;
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback((d) => setOpen((o) => (o === null ? o : (o + d + shown.length) % shown.length)), [shown.length]);
 
@@ -25,25 +37,39 @@ export default function Gallery({ items, cats = [], filters = false }) {
 
   return (
     <>
-      {filters && cats.length > 0 && (
-        <div className="chips">
-          <button className={cat === 'all' ? 'on' : ''} onClick={() => setCat('all')}>All</button>
-          {cats.map((c) => (
-            <button key={c.id} className={cat === c.id ? 'on' : ''} onClick={() => setCat(c.id)}>{c.name}</button>
-          ))}
+      {filters && !current && (
+        groups.length === 0 ? (
+          <p className="empty">Nothing here yet.</p>
+        ) : (
+          <div className="cats">
+            {groups.map((g) => (
+              <button key={g.id} className="catcard" onClick={() => setCat(g.id)}>
+                <Thumb it={g.list[0]} />
+                <span className="catname">{g.name}<small>{g.list.length}</small></span>
+              </button>
+            ))}
+          </div>
+        )
+      )}
+      {filters && current && (
+        <div className="backbar">
+          <button className="back" onClick={() => { setCat(null); setOpen(null); }}>‹ Categories</button>
+          <h2 className="h2">{current.name}</h2>
         </div>
       )}
-      {shown.length === 0 ? (
-        <p className="empty">Nothing here yet.</p>
-      ) : (
-        <div className="grid">
-          {shown.map((it, i) => (
-            <button key={it.id} className="tile" onClick={() => setOpen(i)} aria-label={it.title || 'Open'}>
-              <img src={it.thumb || it.src} alt={it.title || ''} loading="lazy" />
-              {it.kind === 'video' && <span className="play">▶</span>}
-            </button>
-          ))}
-        </div>
+      {(!filters || current) && (
+        shown.length === 0 ? (
+          <p className="empty">Nothing here yet.</p>
+        ) : (
+          <div className="grid">
+            {shown.map((it, i) => (
+              <button key={it.id} className="tile" onClick={() => setOpen(i)} aria-label={it.title || 'Open'}>
+                <Thumb it={it} />
+                {it.kind === 'video' && <span className="play">▶</span>}
+              </button>
+            ))}
+          </div>
+        )
       )}
       {cur && (
         <div className="lb" onClick={close} role="dialog" aria-modal="true">
